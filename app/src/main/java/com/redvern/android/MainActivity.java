@@ -52,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_MEDIA = 4202;
 
     private WebView webView;
+    private ImageButton back;
     private ProgressBar progressBar;
     private View errorView;
     private TextView errorMessage;
@@ -74,6 +75,7 @@ public class MainActivity extends AppCompatActivity {
 
         ImageButton reload = findViewById(R.id.reload);
         ImageButton more = findViewById(R.id.more);
+        back = findViewById(R.id.back);
         progressBar = findViewById(R.id.progress);
         webView = findViewById(R.id.web_view);
         errorView = findViewById(R.id.error_view);
@@ -86,6 +88,7 @@ public class MainActivity extends AppCompatActivity {
 
         reload.setOnClickListener(v -> retry());
         more.setOnClickListener(this::showMenu);
+        back.setOnClickListener(v -> goBack());
         errorRetry.setOnClickListener(v -> retry());
         offlineRetry.setOnClickListener(v -> retry());
 
@@ -188,6 +191,11 @@ public class MainActivity extends AppCompatActivity {
                 });
     }
 
+    private void syncBack() {
+        if (back == null || webView == null) return;
+        back.setVisibility(webView.canGoBack() ? View.VISIBLE : View.GONE);
+    }
+
     @Nullable
     private String readAsset(String name) {
         try (InputStream input = getAssets().open(name);
@@ -208,6 +216,10 @@ public class MainActivity extends AppCompatActivity {
         popup.getMenuInflater().inflate(R.menu.main, popup.getMenu());
         popup.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
+            if (id == R.id.action_home) {
+                loadHome();
+                return true;
+            }
             if (id == R.id.action_share) {
                 sharePage();
                 return true;
@@ -354,6 +366,7 @@ public class MainActivity extends AppCompatActivity {
             progressBar.setVisibility(View.VISIBLE);
             progressBar.setProgress(0);
             offlineBanner.setVisibility(View.GONE);
+            syncBack();
         }
 
         @Override
@@ -363,7 +376,13 @@ public class MainActivity extends AppCompatActivity {
             loadedOnce = true;
             errorView.setVisibility(View.GONE);
             offlineBanner.setVisibility(View.GONE);
+            syncBack();
             injectMobileMode();
+        }
+
+        @Override
+        public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+            syncBack();
         }
 
         @Override

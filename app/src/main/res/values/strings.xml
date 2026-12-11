@@ -5,6 +5,7 @@
     <string name="tagline">A small client for Flackle, with the Redvern mark.</string>
 
     <string name="back">Back</string>
+    <string name="home">Home</string>
     <string name="reload">Reload</string>
     <string name="more">More</string>
     <string name="share">Share</string>

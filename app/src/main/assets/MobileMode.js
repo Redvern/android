@@ -67,8 +67,9 @@ html.fm-mobile ${settings}[data-fm-view="list"] .shrink-0.rounded-2xl h2::before
 html.fm-mobile ${settings}[data-fm-view="list"] .shrink-0.rounded-2xl h2 ~ *, html.fm-mobile ${settings}[data-fm-view="list"] .shrink-0.rounded-2xl > div > svg { display: none; }
 html.fm-mobile ${settings}[data-fm-view="list"] .shrink-0.rounded-2xl > div { padding-left: 12px; }
 .fm-mobile-button, .fm-mobile-scrim { display: none; }
-html.fm-mobile .fm-mobile-button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: rgb(255 255 255 / .6); cursor: pointer; }
-html.fm-mobile .fm-mobile-button svg { width: 22px; height: 22px; }
+html.fm-mobile .fm-mobile-button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: rgb(255 255 255 / .6); cursor: pointer; }
+html.fm-mobile .fm-mobile-button:active { background: rgb(255 255 255 / .08); }
+html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
 `;
 
   const style = document.createElement("style");

@@ -16,6 +16,17 @@
         android:paddingStart="12dp"
         android:paddingEnd="4dp">
 
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            android:tint="@color/redvern_muted"
+            android:visibility="gone" />
+
         <ImageView
             android:layout_width="26dp"
             android:layout_height="26dp"
@@ -40,21 +51,21 @@
 
         <ImageButton
             android:id="@+id/reload"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/reload"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_reload"
             android:tint="@color/redvern_muted" />
 
         <ImageButton
             android:id="@+id/more"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/more"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_more"
             android:tint="@color/redvern_muted" />
     </LinearLayout>
