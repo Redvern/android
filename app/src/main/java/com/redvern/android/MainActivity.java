@@ -47,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String HOME_URL = "https://flackle.com/app";
     private static final String DESKTOP_USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                    + "(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36 Redvern-Android/1.0";
+                    + "(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
     private static final int REQUEST_FILE = 4201;
     private static final int REQUEST_MEDIA = 4202;
 
@@ -62,9 +62,15 @@ public class MainActivity extends AppCompatActivity {
     @Nullable private ValueCallback<Uri[]> fileCallback;
     @Nullable private PermissionRequest pendingPermission;
     @Nullable private String mobileMode;
+    @Nullable private WebView popupWebView;
 
     private boolean loadedOnce = false;
     private boolean loadFailed = false;
+
+    private final Runnable closeIdlePopup = () -> {
+        WebView popup = popupWebView;
+        if (popup != null) closePopup(popup);
+    };
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -123,7 +129,7 @@ public class MainActivity extends AppCompatActivity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setSafeBrowsingEnabled(true);
-        settings.setUserAgentString(DESKTOP_USER_AGENT);
+        settings.setUserAgentString(DESKTOP_USER_AGENT + " Redvern-Android/" + BuildConfig.VERSION_NAME);
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -279,6 +285,29 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
+    // A popup is only a bridge to the main WebView. Take its first real URL, keep
+    // about:blank inside the hidden probe, and ignore subframe requests. Unknown
+    // schemes go to the system instead of into the app's page.
+    private boolean forwardPopup(WebView popup, Uri uri, boolean mainFrame) {
+        if (popup != popupWebView || !mainFrame) return false;
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+        if (scheme.isEmpty() || scheme.equals("about")) return false;
+        if (scheme.equals("http") || scheme.equals("https") || scheme.equals("data") || scheme.equals("blob")) {
+            if (webView != null) webView.loadUrl(uri.toString());
+        } else {
+            openExternal(uri);
+        }
+        closePopup(popup);
+        return true;
+    }
+
+    private void closePopup(WebView popup) {
+        if (popupWebView != popup) return;
+        popupWebView = null;
+        popup.removeCallbacks(closeIdlePopup);
+        popup.post(popup::destroy);
+    }
+
     private void addMissingPermission(List<String> missing, String permission) {
         if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED
                 && !missing.contains(permission)) {
@@ -338,6 +367,12 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        WebView popup = popupWebView;
+        if (popup != null) {
+            popupWebView = null;
+            popup.removeCallbacks(closeIdlePopup);
+            popup.destroy();
+        }
         if (webView != null) {
             webView.stopLoading();
             webView.setWebChromeClient(null);
@@ -465,21 +500,29 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
             if (resultMsg == null) return false;
-            // The popup only carries the target URL. Once it is sent to the main
-            // view it has no use, so close it instead of keeping a hidden WebView.
+            if (popupWebView != null) closePopup(popupWebView);
             WebView popup = new WebView(MainActivity.this);
-            boolean[] closed = { false };
+            popupWebView = popup;
             popup.setWebViewClient(new WebViewClient() {
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView popupView, WebResourceRequest request) {
-                    if (webView != null) webView.loadUrl(request.getUrl().toString());
-                    if (!closed[0]) {
-                        closed[0] = true;
-                        popupView.post(popupView::destroy);
-                    }
-                    return true;
+                    return forwardPopup(popupView, request.getUrl(), request.isForMainFrame());
+                }
+
+                @SuppressWarnings("deprecation")
+                @Override
+                public boolean shouldOverrideUrlLoading(WebView popupView, String url) {
+                    return forwardPopup(popupView, Uri.parse(url), true);
+                }
+
+                @Override
+                public void onPageStarted(WebView popupView, String url, Bitmap favicon) {
+                    forwardPopup(popupView, Uri.parse(url), true);
                 }
             });
+            // A blank or script-only popup may never navigate. Close it after a
+            // short wait instead of keeping an invisible WebView forever.
+            popup.postDelayed(closeIdlePopup, 15000);
             WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
             transport.setWebView(popup);
             resultMsg.sendToTarget();
