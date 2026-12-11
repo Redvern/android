@@ -465,11 +465,18 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
             if (resultMsg == null) return false;
+            // The popup only carries the target URL. Once it is sent to the main
+            // view it has no use, so close it instead of keeping a hidden WebView.
             WebView popup = new WebView(MainActivity.this);
+            boolean[] closed = { false };
             popup.setWebViewClient(new WebViewClient() {
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView popupView, WebResourceRequest request) {
                     if (webView != null) webView.loadUrl(request.getUrl().toString());
+                    if (!closed[0]) {
+                        closed[0] = true;
+                        popupView.post(popupView::destroy);
+                    }
                     return true;
                 }
             });
