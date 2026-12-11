@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Redvern" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/redvern_red</item>
+        <item name="colorPrimaryDark">@color/redvern_bg</item>
+        <item name="colorAccent">@color/redvern_red</item>
+        <item name="colorControlNormal">@color/redvern_muted</item>
+        <item name="colorControlActivated">@color/redvern_red</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:colorBackground">@color/redvern_bg</item>
+        <item name="android:textColorPrimary">@color/redvern_text</item>
+        <item name="android:textColorSecondary">@color/redvern_muted</item>
+        <item name="android:statusBarColor">@color/redvern_bg</item>
+        <item name="android:navigationBarColor">@color/redvern_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

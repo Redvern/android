@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Redvern</string>
+    <string name="for_android">for Android</string>
+    <string name="tagline">A small client for Flackle, with the Redvern mark.</string>
+
+    <string name="back">Back</string>
+    <string name="reload">Reload</string>
+    <string name="more">More</string>
+    <string name="share">Share</string>
+    <string name="share_chooser">Share link</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="copy_link">Copy link</string>
+    <string name="about">About Redvern</string>
+    <string name="about_title">About</string>
+    <string name="link_copied">Link copied.</string>
+    <string name="clip_label">Flackle link</string>
+    <string name="external_no_app">No app can open that link.</string>
+
+    <string name="error_title">Can\'t reach Flackle</string>
+    <string name="error_generic">Flackle took too long to answer. Try again in a moment.</string>
+    <string name="error_no_internet">There is no internet connection. Check the connection and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="offline_retry">Retry</string>
+
+    <string name="community">COMMUNITY</string>
+    <string name="server_title">Flackle server</string>
+    <string name="server_body">Say hi, share your setup and hear what is coming next for Redvern.</string>
+    <string name="join_server">Join server</string>
+    <string name="server_url">flackle.com/invite/AEEA-IEE</string>
+    <string name="server_link">https://flackle.com/invite/AEEA-IEE</string>
+
+    <string name="links_flackle">Flackle</string>
+    <string name="links_flackle_url">flackle.com</string>
+    <string name="links_source">Source</string>
+    <string name="links_source_url">github.com/Redvern/android</string>
+    <string name="flackle_link">https://flackle.com</string>
+    <string name="source_link">https://github.com/Redvern/android</string>
+
+    <string name="privacy_title">Your login stays on this phone</string>
+    <string name="privacy_body">Redvern keeps the Flackle session in web storage on this device. The app does not collect anything.</string>
+    <string name="about_version">Version %1$s · Build %2$d</string>
+    <string name="not_official">Not an official Flackle app.</string>
+
+    <string name="file_picker_error">No app can pick that file.</string>
+    <string name="download_error">The download could not start.</string>
+</resources>
