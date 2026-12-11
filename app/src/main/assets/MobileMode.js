@@ -450,6 +450,22 @@ html.fm-mobile .fm-mobile-button svg { width: 22px; height: 22px; }
     event.stopPropagation();
   }, true);
 
+  // Let the Android shell close the drawer or leave a settings detail page
+  // before it moves through web history.
+  window.__redvernBack = () => {
+    if (!media.matches || !isApp()) return false;
+    if (rest !== 0) {
+      close();
+      return true;
+    }
+    const dialog = document.querySelector(settings);
+    if (dialog && dialog.dataset.fmView === "detail") {
+      dialog.dataset.fmView = "list";
+      return true;
+    }
+    return false;
+  };
+
   sync();
   fit();
   ensure();

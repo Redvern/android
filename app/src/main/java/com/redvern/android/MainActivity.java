@@ -92,11 +92,7 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (webView != null && webView.canGoBack()) {
-                    webView.goBack();
-                } else {
-                    finish();
-                }
+                goBack();
             }
         });
 
@@ -173,6 +169,23 @@ public class MainActivity extends AppCompatActivity {
         if (webView != null && mobileMode != null) {
             webView.evaluateJavascript(mobileMode, null);
         }
+    }
+
+    private void goBack() {
+        if (webView == null) {
+            finish();
+            return;
+        }
+        webView.evaluateJavascript(
+                "(function(){return !!(window.__redvernBack && window.__redvernBack());})()",
+                value -> {
+                    if ("true".equals(value)) return;
+                    if (webView != null && webView.canGoBack()) {
+                        webView.goBack();
+                    } else {
+                        finish();
+                    }
+                });
     }
 
     @Nullable
