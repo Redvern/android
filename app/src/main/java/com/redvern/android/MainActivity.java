@@ -121,8 +121,6 @@ public class MainActivity extends AppCompatActivity {
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setSafeBrowsingEnabled(true);
         settings.setUserAgentString(DESKTOP_USER_AGENT);
-        settings.setVerticalScrollBarEnabled(false);
-        settings.setHorizontalScrollBarEnabled(false);
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -130,6 +128,8 @@ public class MainActivity extends AppCompatActivity {
 
         webView.setBackgroundColor(ContextCompat.getColor(this, R.color.redvern_bg));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setVerticalScrollBarEnabled(false);
+        webView.setHorizontalScrollBarEnabled(false);
         webView.setWebViewClient(new RedvernClient());
         webView.setWebChromeClient(new RedvernChromeClient());
         webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
