@@ -35,9 +35,10 @@ jobs:
           test -s "$MODS"
           node --check "$MODS"
           node --check app/src/main/assets/MobileMode.js
-          for plugin in developer-badge focus-mode bookmarks quick-switcher theme-clock chat-sniper keyword-highlight message-times profile-links blur-media bold-names char-count clock compact-chat copy-id copy-message copy-quote hide-reactions hide-typing high-contrast hover-highlight message-dividers no-embeds reduce-motion rounded-avatars scroll-top slash-search small-images underline-links; do
+          for plugin in focus-mode bookmarks quick-switcher theme-clock chat-sniper keyword-highlight message-times profile-links blur-media bold-names char-count clock compact-chat copy-id copy-message copy-quote hide-reactions hide-typing high-contrast hover-highlight message-dividers no-embeds reduce-motion rounded-avatars scroll-top slash-search small-images underline-links; do
             grep -q "$plugin" "$MODS"
           done
+          grep -q "fm-developer-badge" "$MODS"
           grep -q "RedvernMods.js" app/src/main/java/com/redvern/android/MainActivity.java
 
       - name: Package APK
@@ -73,5 +74,5 @@ jobs:
           fi
           gh release create "$TAG" Redvern.apk \
             --title "Redvern $VERSION" \
-            --notes "redvern $VERSION for android. a native webview shell for flackle.com/app with the redvern mods, 29 plugins, themes and quickcss. every plugin starts off. debug-signed apk, sideload it on your phone." \
+            --notes "redvern $VERSION for android. a native webview shell for flackle.com/app with the redvern mods, 28 plugins, themes and quickcss. the developer badge is built in and always on. every plugin starts off. debug-signed apk, sideload it on your phone." \
             --target "$GITHUB_SHA"

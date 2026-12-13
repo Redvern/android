@@ -10,7 +10,7 @@ this is a client for flackle, not an official flackle app.
 
 - the redvern hummingbird in the top bar and the app icon
 - flackle.com/app in an android webview, with cookies kept between launches
-- the redvern mods: 29 plugins, themes, quickcss and the settings tab; every plugin starts off
+- the redvern mods: 28 plugins, the built-in developer badge, themes, quickcss and the settings tab; every plugin starts off
 - a native top bar: reload and a menu with share, open in browser, copy link and about
 - a loading bar and a full offline card with a retry button
 - an offline banner when a later page fails
