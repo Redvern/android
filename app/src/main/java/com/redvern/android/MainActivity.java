@@ -62,6 +62,7 @@ public class MainActivity extends AppCompatActivity {
     @Nullable private ValueCallback<Uri[]> fileCallback;
     @Nullable private PermissionRequest pendingPermission;
     @Nullable private String mobileMode;
+    @Nullable private String mods;
     @Nullable private WebView popupWebView;
 
     private boolean loadedOnce = false;
@@ -106,6 +107,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         mobileMode = readAsset("MobileMode.js");
+        mods = readAsset("RedvernMods.js");
         setupWebView();
         loadHome();
     }
@@ -171,6 +173,13 @@ public class MainActivity extends AppCompatActivity {
             webView.loadUrl(HOME_URL);
         } else {
             webView.reload();
+        }
+    }
+
+    private void injectMods() {
+        if (webView != null && mods != null) {
+            // The flag only changes the runtime label in the settings panel.
+            webView.evaluateJavascript("window.__REDVERN_ANDROID__=true;\n" + mods, null);
         }
     }
 
@@ -412,6 +421,7 @@ public class MainActivity extends AppCompatActivity {
             errorView.setVisibility(View.GONE);
             offlineBanner.setVisibility(View.GONE);
             syncBack();
+            injectMods();
             injectMobileMode();
         }
 

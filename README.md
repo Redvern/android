@@ -10,6 +10,7 @@ this is a client for flackle, not an official flackle app.
 
 - the redvern hummingbird in the top bar and the app icon
 - flackle.com/app in an android webview, with cookies kept between launches
+- the redvern mods: 29 plugins, themes, quickcss and the settings tab; every plugin starts off
 - a native top bar: reload and a menu with share, open in browser, copy link and about
 - a loading bar and a full offline card with a retry button
 - an offline banner when a later page fails
@@ -57,9 +58,23 @@ app/src/main/
     AboutActivity.java   native about page and external links
   assets/
     MobileMode.js        phone layout for the flackle web app
+    RedvernMods.js       the mods bundle, built from Redvern/app
   res/                   layouts, drawables, theme, icon
 .github/workflows/android.yml
 ```
+
+## mods
+
+`app/src/main/assets/RedvernMods.js` is generated from the app repo. after a mod change, run this in
+`Redvern/app`, then copy the file into the android assets and commit both repos:
+
+```sh
+npm run buildIos
+cp dist/RedvernMods.js ../android/app/src/main/assets/RedvernMods.js
+```
+
+the phone layout stays in `MobileMode.js`. the mods bundle leaves the mod's own mobile mode off, and
+its settings live in the web view's local storage.
 
 ## licence
 
